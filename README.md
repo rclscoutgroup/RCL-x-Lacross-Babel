@@ -127,3 +127,22 @@ La comparación on/off es descriptiva y no demuestra causalidad. Se recomienda i
 
 ### Despliegue
 Sube los archivos de la carpeta raíz al repositorio de GitHub Pages conservando `apps-script/Code.gs` si ya está desplegado. `impact.js` debe estar en la raíz junto a `index.html`, `app.js` y `styles.css`. No hace falta cambiar Apps Script ni volver a publicar la Web App para esta ampliación.
+
+
+## v11 — Métricas ampliadas de impacto
+
+Esta actualización amplía el motor de impacto sin cambiar la fuente de datos ni la URL de Apps Script.
+
+Nuevos indicadores:
+- Puntos/90 con el jugador y sin el jugador.
+- Diferencia de puntos/90 con/sin.
+- Balance de goles por partido con y sin el jugador.
+- Porcentaje de minutos disputados sobre los minutos de los partidos en los que figura en la alineación registrada.
+- Partidos analizados, partidos en alineación y etiqueta orientativa de tamaño de muestra.
+- Comparación con/sin incluyendo partidos en los que el futbolista aparece en la alineación pero no disputa minutos.
+- Filtros de local/visitante aplicados tanto a los minutos con jugador como a los intervalos sin jugador.
+- Indicadores añadidos a perfiles, rankings y exportación de informes de impacto.
+
+**Importante:** el porcentaje de minutos disponibles no representa disponibilidad médica ni todos los partidos en los que el jugador pudo ser convocado; solo utiliza los partidos en los que aparece en los datos de alineación. La calidad de muestra (alta/media/baja) es una clasificación orientativa por minutos y partidos, no un intervalo de confianza. Los cálculos de impacto describen asociaciones observadas, no causalidad.
+
+Los intervalos sin entrada/salida explícitas siguen marcados como reconstruidos. Si faltan alineaciones, sustituciones o eventos, los resultados pueden ser incompletos.
