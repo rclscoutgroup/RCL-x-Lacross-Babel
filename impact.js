@@ -1,5 +1,6 @@
 /* RCL Impact Engine v1.0: cálculos on/off desde Partidos, Alineaciones y Eventos. */
 (function(global){
+ const period=()=>Number(global.RCL_MATCH_DURATION)||70;
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const num=v=>{const x=Number(String(v??'').replace(',','.'));return Number.isFinite(x)?x:0};
  const key=v=>String(v??'').trim().replace(/\.0$/,'');
@@ -14,7 +15,7 @@
  const scoringSide=(e,m)=>{let s=sideOf(eventTeam(e),m);if(!s)return null;return isOwn(e)?(s==='home'?'away':'home'):s;};
  const startOf=l=>minute(pick(l,['Entrada','Minuto entrada','Minuto de entrada','Min. entrada','Desde','Inicio','Minuto inicio','Entrada minuto','Minuto_Inicio']));
  const endOf=l=>minute(pick(l,['Salida','Minuto salida','Minuto de salida','Min. salida','Hasta','Fin','Minuto fin','Salida minuto','Minuto_Fin']));
- const durationOf=(m,ls,es)=>{const x=minute(pick(m,['Duracion','Duración','Duracion partido','Duración partido','Minutos partido','Tiempo total','Duracion_Minutos']));if(x>0)return {value:x,source:'duración del partido'};const mins=ls.map(l=>num(pick(l,['Minutos','Minutos jugados','Tiempo jugado']))).filter(v=>v>0);if(mins.length)return {value:Math.max(...mins),source:'máximo de minutos registrados en alineaciones'};const ev=es.map(e=>minute(pick(e,['Minuto','Min','Tiempo']))).filter(v=>v!=null);if(ev.length)return {value:Math.max(...ev),source:'último minuto de evento (duración parcial)'};return {value:0,source:'duración no disponible'};};
+ const durationOf=(m,ls,es)=>{const x=minute(pick(m,['Duracion','Duración','Duracion partido','Duración partido','Minutos partido','Tiempo total','Duracion_Minutos']));if(x>0)return {value:x,source:'duración del partido'};return {value:period(),source:`duración configurada (${period()} min)`};};
  function build(raw,data){
   const matches=raw.matches||[],lineups=raw.lineups||[],events=raw.events||[],playerBase=new Map((data.players||[]).map(p=>[key(p.id),p]));
   const playerStats=new Map(),matchRows=[],quality={matches:0,exactIntervals:0,estimatedIntervals:0,unusableMatches:0,mismatchMatches:0,notes:[]};
@@ -54,14 +55,14 @@
   }
   const rows=[...playerStats.values()].map(p=>{delete p._offMatchIds;
    p.matchesPlayed=new Set(p.appearances.map(a=>a.matchId)).size;p.matchesAvailable=Object.keys(p.eligibleByMatch||{}).length;
-   p.gf100=p.onMinutes?p.onGF*100/p.onMinutes:0;p.gc100=p.onMinutes?p.onGC*100/p.onMinutes:0;p.balance100=p.gf100-p.gc100;
-   p.offGF100=p.offMinutes?p.offGF*100/p.offMinutes:0;p.offGC100=p.offMinutes?p.offGC*100/p.offMinutes:0;p.offBalance100=p.offMinutes?p.offGF100-p.offGC100:null;
+   p.gf100=p.onMinutes?p.onGF*period()/p.onMinutes:0;p.gc100=p.onMinutes?p.onGC*period()/p.onMinutes:0;p.balance100=p.gf100-p.gc100;
+   p.offGF100=p.offMinutes?p.offGF*period()/p.offMinutes:0;p.offGC100=p.offMinutes?p.offGC*period()/p.offMinutes:0;p.offBalance100=p.offMinutes?p.offGF100-p.offGC100:null;
    p.diffBalance100=p.offMinutes?p.balance100-p.offBalance100:null;p.diffPoints=p.offMinutes?p.deltaPoints-p.offDeltaPoints:null;
-   p.pointsPer90=p.onMinutes?p.deltaPoints*90/p.onMinutes:0;p.offPointsPer90=p.offMinutes?p.offDeltaPoints*90/p.offMinutes:null;p.diffPointsPer90=p.offPointsPer90==null?null:p.pointsPer90-p.offPointsPer90;
+   p.pointsPer90=p.onMinutes?p.deltaPoints*period()/p.onMinutes:0;p.offPointsPer90=p.offMinutes?p.offDeltaPoints*period()/p.offMinutes:null;p.diffPointsPer90=p.offPointsPer90==null?null:p.pointsPer90-p.offPointsPer90;
    p.availabilityPct=p.eligibleMinutes>0?Math.min(100,p.onMinutes/p.eligibleMinutes*100):null;
    p.balancePerMatch=p.matchesPlayed?(p.onGF-p.onGC)/p.matchesPlayed:null;p.offBalancePerMatch=p.matchesAvailable?(p.offGF-p.offGC)/p.matchesAvailable:null;
    p.sampleQuality=p.onMinutes>=600&&p.matchesPlayed>=6?'Alta':p.onMinutes>=270&&p.matchesPlayed>=3?'Media':'Baja';
-   for(const role of Object.values(p.roleStats)){role.gf100=role.minutes?role.gf*100/role.minutes:0;role.gc100=role.minutes?role.gc*100/role.minutes:0;role.balance100=role.gf100-role.gc100;role.pointsPer90=role.minutes?role.deltaPoints*90/role.minutes:0;}
+   for(const role of Object.values(p.roleStats)){role.gf100=role.minutes?role.gf*period()/role.minutes:0;role.gc100=role.minutes?role.gc*period()/role.minutes:0;role.balance100=role.gf100-role.gc100;role.pointsPer90=role.minutes?role.deltaPoints*period()/role.minutes:0;}
    p.appearances.sort((a,b)=>num(a.round)-num(b.round));return p;});
   const teams=[...new Set(rows.map(p=>p.team))].map(name=>({name,players:rows.filter(p=>norm(p.team)===norm(name)).sort((a,b)=>b.deltaPoints-a.deltaPoints)}));
   return {players:rows,teams,matches:matchRows,quality,available:rows.some(p=>p.onMinutes>0)};

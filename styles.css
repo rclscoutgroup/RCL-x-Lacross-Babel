@@ -53,3 +53,6 @@
 #impactTable .table-wrap{max-height:620px;overflow:auto}
 #impactTable table{min-width:920px}
 @media(max-width:700px){.impact-defs{grid-template-columns:1fr}.impact-tag{white-space:normal}.impact-highlight strong{font-size:25px}}
+
+.context-picker{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#687682}.context-picker select{border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font:700 12px 'DM Sans';}
+@media(max-width:680px){.context-picker{width:100%;justify-content:space-between}.context-picker select{flex:1}}

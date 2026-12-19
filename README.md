@@ -146,3 +146,17 @@ Nuevos indicadores:
 **Importante:** el porcentaje de minutos disponibles no representa disponibilidad médica ni todos los partidos en los que el jugador pudo ser convocado; solo utiliza los partidos en los que aparece en los datos de alineación. La calidad de muestra (alta/media/baja) es una clasificación orientativa por minutos y partidos, no un intervalo de confianza. Los cálculos de impacto describen asociaciones observadas, no causalidad.
 
 Los intervalos sin entrada/salida explícitas siguen marcados como reconstruidos. Si faltan alineaciones, sustituciones o eventos, los resultados pueden ser incompletos.
+
+
+## Duración configurable del partido (v12)
+- Selector global de contexto: Infantiles (70 min, predeterminado), Cadetes (80 min) y Normal (90 min).
+- Las tasas normalizadas de goles y puntos del jugador y del impacto on/off se expresan por la duración seleccionada, no siempre por 90 minutos.
+- La selección se guarda en el navegador; cada usuario nuevo comienza en Infantiles (70 min).
+- Si el partido trae una duración explícita, se respeta. Si no, el motor utiliza el contexto seleccionado como duración de referencia.
+
+## Actualización v12 · contexto de duración
+- Selector de duración global disponible en la cabecera: Infantiles (70 min), Cadetes (80 min) y Normal (90 min).
+- Infantiles (70 min) es el valor predeterminado para usuarios que abran la app por primera vez. La selección queda guardada localmente en el navegador de cada usuario.
+- Las tasas de goles y puntos del jugador y del módulo de impacto se normalizan a la duración elegida. Por ejemplo, con Infantiles se muestran Goles/70, GF/70, GC/70, Balance/70 y Puntos/70.
+- La duración explícita de un partido en la fuente de datos tiene prioridad; si no existe, se utiliza la duración del contexto seleccionado.
+- No requiere cambios en Google Sheets ni en Apps Script.
