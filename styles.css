@@ -26,3 +26,9 @@
 #view-rankings .grid2{align-items:start}
 .filters select{min-width:150px}
 @media(max-width:900px){.profile-grid{grid-template-columns:1fr}.profile-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.match-scoreboard{gap:7px}.match-scoreboard strong{font-size:22px;padding:10px 13px}.chart-box.tall{height:300px}}
+
+/* v8 — acceso directo y legible a perfiles de futbolistas */
+#playersTable .profile-link{white-space:nowrap}
+#playersTable tbody tr:hover{background:rgba(31,141,121,.055)}
+#profileContent .profile-top .profile-link{font-size:13px}
+#profileContent .panel{margin-bottom:14px}

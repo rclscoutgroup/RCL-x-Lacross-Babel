@@ -74,3 +74,13 @@ La aplicación no puede mostrar información que no esté presente en el Excel/G
 - Nuevo comparador de dos jugadores o dos clubes, con tabla de indicadores y gráfico radar normalizado para facilitar la lectura.
 - Se corrigió la inicialización de eventos y se añadieron comprobaciones para elementos opcionales. Se actualizó el caché a `app.js?v=7` y `styles.css?v=7`.
 - `node --check app.js` validado correctamente.
+
+
+## v8 — Perfil individual de futbolista
+
+- Perfil individual reconstruido con acceso directo desde el nombre y un botón explícito «Abrir perfil».
+- Se muestran partidos, titularidades, suplencias, minutos, media de minutos, goles, goles/partido, goles/90, amarillas y rojas.
+- Gráficas de minutos, goles y tarjetas por jornada, además de producción por tramos del encuentro.
+- Historial de actuaciones y cronología de eventos con enlaces internos a partidos y clubes.
+- Resolución defensiva del identificador del futbolista y asociación de eventos mediante `ID_Jugador`.
+- Caché actualizado a `app.js?v=8` y `styles.css?v=8`.
