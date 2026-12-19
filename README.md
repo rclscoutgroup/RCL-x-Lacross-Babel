@@ -61,3 +61,16 @@ La aplicación no puede mostrar información que no esté presente en el Excel/G
 - Filtro de clubes por partidos disputados como local, visitante o ambos; los resultados, GF, GC y promedios se recalculan según la condición.
 - Filtro de partidos por equipo y por si ese equipo jugó como local o visitante.
 - Se ha actualizado la versión de `app.js` en el HTML para evitar que el navegador conserve el JavaScript antiguo en caché.
+
+
+## v7 — Perfiles internos, rankings y comparador
+
+- Se reconstruyó `app.js` sobre el esquema real del repositorio y se eliminó la navegación basada en enlaces externos para las fichas internas.
+- Los botones de jugador, club y partido usan navegación delegada por `data-profile-kind` / `data-profile-id`, con identificadores de registro explícitos.
+- Perfil de jugador: métricas, percentil, minutos y goles por jornada, eventos, historial de actuaciones y enlaces a club/partido.
+- Perfil de club: KPIs, producción y concesión por jornada, goles y tarjetas por tramo, plantilla, ranking interno y calendario de partidos.
+- Ficha de partido: marcador, alineaciones por equipo, estadísticas por jugador, cronología y enlaces a los perfiles internos.
+- Nueva sección de rankings: goleadores, goles/90, minutos, tarjetas, GF/90 y GC/90, con filtro de equipo, local/visitante y top 10/20/50/100.
+- Nuevo comparador de dos jugadores o dos clubes, con tabla de indicadores y gráfico radar normalizado para facilitar la lectura.
+- Se corrigió la inicialización de eventos y se añadieron comprobaciones para elementos opcionales. Se actualizó el caché a `app.js?v=7` y `styles.css?v=7`.
+- `node --check app.js` validado correctamente.
