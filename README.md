@@ -84,3 +84,27 @@ La aplicación no puede mostrar información que no esté presente en el Excel/G
 - Historial de actuaciones y cronología de eventos con enlaces internos a partidos y clubes.
 - Resolución defensiva del identificador del futbolista y asociación de eventos mediante `ID_Jugador`.
 - Caché actualizado a `app.js?v=8` y `styles.css?v=8`.
+
+## v9 — Report Studio y análisis ampliado
+
+### Informes profesionales
+- Tipos: informe general de competición, ranking de jugadores, informe individual de jugador, comparativa de clubes, informe individual de club y análisis de partidos.
+- Filtros: club, jugador (búsqueda por nombre), local/visitante, minutos mínimos y rango de jornadas.
+- Vista previa en la aplicación con indicadores principales, observaciones y primeras filas de datos.
+- PDF maquetado con cabecera RCL, contexto, tarjetas KPI, observaciones del analista, gráficos, tablas y paginación.
+- Excel con hojas separadas: Resumen, Datos, Evolución, Plantilla (cuando corresponde) y datos de gráficos.
+
+### Nuevos análisis
+- Apartado Tendencias con evolución por jornada de goles, tarjetas, goles a favor/en contra y distribución por tramos.
+- Filtros de club y condición local/visitante en Tendencias.
+- Rankings con goles/partido, titularidades y filtro de minutos mínimos para reducir distorsiones por muestras pequeñas.
+- Perfiles estadísticos cercanos en la ficha del jugador, calculados solo con goles/90, goles/partido, minutos por aparición y tarjetas por partido. No equivalen a similitud posicional o táctica.
+
+### Integridad de los datos
+- Se mantiene la conexión automática actual de Apps Script y los nombres originales de las pestañas.
+- No se añaden edades inferidas, posiciones, asistencias, xG, xA, altura, peso ni valoraciones físicas/técnicas que no estén en el origen.
+- Los informes muestran el alcance y filtros utilizados; las observaciones son aportadas por el analista y no se presentan como hechos automáticos.
+- Los perfiles estadísticos cercanos son descriptivos y no implican que los futbolistas ocupen la misma posición.
+
+### Actualización GitHub Pages
+Sustituye `index.html`, `app.js`, `styles.css` y `README.md` en la raíz del repositorio. La carpeta `apps-script` se incluye sin cambios y no requiere volver a desplegar Apps Script para esta actualización. El HTML utiliza `app.js?v=9` y `styles.css?v=9` para evitar caché antigua.
