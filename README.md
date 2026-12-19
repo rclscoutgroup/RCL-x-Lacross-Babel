@@ -107,4 +107,23 @@ La aplicación no puede mostrar información que no esté presente en el Excel/G
 - Los perfiles estadísticos cercanos son descriptivos y no implican que los futbolistas ocupen la misma posición.
 
 ### Actualización GitHub Pages
-Sustituye `index.html`, `app.js`, `styles.css` y `README.md` en la raíz del repositorio. La carpeta `apps-script` se incluye sin cambios y no requiere volver a desplegar Apps Script para esta actualización. El HTML utiliza `app.js?v=9` y `styles.css?v=9` para evitar caché antigua.
+Sustituye `index.html`, `app.js`, `styles.css` y `README.md` en la raíz del repositorio. La carpeta `apps-script` se incluye sin cambios y no requiere volver a desplegar Apps Script para esta actualización. El HTML utiliza `app.js?v=10` y `styles.css?v=10` para evitar caché antigua.
+
+## v10 — Impacto en el campo
+
+Se añade `impact.js`, un motor local que calcula estadísticas de participación utilizando las mismas respuestas de Apps Script: `Partidos`, `Alineaciones`, `Eventos` y `Calendario`. No requiere pestañas nuevas ni cambios en la URL de Apps Script.
+
+Incluye:
+- GF/100, GC/100 y balance/100 durante los minutos de participación.
+- Variación de puntos entre el marcador al entrar y al salir.
+- Comparación con/sin jugador dentro de los partidos en los que participa.
+- Desglose por jornada y en perfiles de jugador, club y partido.
+- Rankings de impacto, filtros de equipo, local/visitante y minutos mínimos.
+- Informe PDF/Excel de impacto.
+
+**Calidad del dato:** si Alineaciones incluye minutos jugados y titularidad, pero no minutos exactos de entrada/salida, el motor reconstruye el intervalo: titular desde 0 hasta sus minutos; suplente desde duración observada del partido menos sus minutos hasta el final. Esos intervalos se marcan como `estimado/reconstruido`. Cuando existen campos explícitos de entrada y salida se usan como exactos. Si faltan minutos, alineaciones o eventos temporales, no se inventan.
+
+La comparación on/off es descriptiva y no demuestra causalidad. Se recomienda interpretar los resultados junto al volumen de minutos y a la calidad del intervalo.
+
+### Despliegue
+Sube los archivos de la carpeta raíz al repositorio de GitHub Pages conservando `apps-script/Code.gs` si ya está desplegado. `impact.js` debe estar en la raíz junto a `index.html`, `app.js` y `styles.css`. No hace falta cambiar Apps Script ni volver a publicar la Web App para esta ampliación.
