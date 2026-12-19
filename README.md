@@ -134,8 +134,8 @@ Sube los archivos de la carpeta raíz al repositorio de GitHub Pages conservando
 Esta actualización amplía el motor de impacto sin cambiar la fuente de datos ni la URL de Apps Script.
 
 Nuevos indicadores:
-- Puntos/90 con el jugador y sin el jugador.
-- Diferencia de puntos/90 con/sin.
+- Puntos por duración seleccionada con el jugador y sin el jugador (puntos finales 3/1/0 prorrateados por minutos).
+- Diferencia de puntos por duración con/sin.
 - Balance de goles por partido con y sin el jugador.
 - Porcentaje de minutos disputados sobre los minutos de los partidos en los que figura en la alineación registrada.
 - Partidos analizados, partidos en alineación y etiqueta orientativa de tamaño de muestra.
@@ -150,13 +150,13 @@ Los intervalos sin entrada/salida explícitas siguen marcados como reconstruidos
 
 ## Duración configurable del partido (v12)
 - Selector global de contexto: Infantiles (70 min, predeterminado), Cadetes (80 min) y Normal (90 min).
-- Las tasas normalizadas de goles y puntos del jugador y del impacto on/off se expresan por la duración seleccionada, no siempre por 90 minutos.
+- Las tasas normalizadas de goles y puntos del jugador y del impacto on/off se expresan por la duración seleccionada, no siempre por 90 minutos. Puntos/N utiliza los puntos finales del partido (3/1/0) prorrateados por los minutos del tramo; Δ puntos conserva el cambio de valor del marcador entre entrada y salida.
 - La selección se guarda en el navegador; cada usuario nuevo comienza en Infantiles (70 min).
 - Si el partido trae una duración explícita, se respeta. Si no, el motor utiliza el contexto seleccionado como duración de referencia.
 
 ## Actualización v12 · contexto de duración
 - Selector de duración global disponible en la cabecera: Infantiles (70 min), Cadetes (80 min) y Normal (90 min).
 - Infantiles (70 min) es el valor predeterminado para usuarios que abran la app por primera vez. La selección queda guardada localmente en el navegador de cada usuario.
-- Las tasas de goles y puntos del jugador y del módulo de impacto se normalizan a la duración elegida. Por ejemplo, con Infantiles se muestran Goles/70, GF/70, GC/70, Balance/70 y Puntos/70.
+- Las tasas de goles y puntos del jugador y del módulo de impacto se normalizan a la duración elegida. Por ejemplo, con Infantiles se muestran Goles/70, GF/70, GC/70, Balance/70 y Puntos/70. Si un equipo gana 3-0 y un jugador disputa los 70 minutos, su registro es 3,00 Puntos/70; si empata, 1,00; si pierde, 0,00. Los puntos se prorratean por minutos para comparar participaciones de distinta duración.
 - La duración explícita de un partido en la fuente de datos tiene prioridad; si no existe, se utiliza la duración del contexto seleccionado.
 - No requiere cambios en Google Sheets ni en Apps Script.

@@ -1,0 +1,8 @@
+RCL v13 – Corrección de Puntos por duración
+
+- Infantil: referencia 70 minutos (predeterminada). Cadete: 80. Normal: 90.
+- Puntos/N ahora utiliza los puntos finales de clasificación del partido (victoria=3, empate=1, derrota=0), prorrateados por los minutos del tramo.
+- Ejemplo: jugador que disputa los 70 minutos de una victoria = 3,00 Puntos/70.
+- Δ puntos se mantiene como métrica independiente: cambio del valor del marcador (3/1/0) entre entrada y salida.
+- Comparación con/sin, rankings, gráficas e informes utilizan la misma fórmula y referencia seleccionada.
+- No requiere cambios en Google Sheets ni Apps Script.
