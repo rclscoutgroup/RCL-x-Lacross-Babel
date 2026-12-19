@@ -52,3 +52,12 @@ Modifica Google Sheets y pulsa **Actualizar datos** en la aplicación. La web vu
 ## Límites de la fuente
 
 La aplicación no puede mostrar información que no esté presente en el Excel/Google Sheets. Por ejemplo, no hay demarcaciones, asistencias, xG, xA, mapas de calor, pases, duelos ni valoraciones técnicas. Para añadir esos análisis avanzados hay que ampliar el origen de datos y su esquema.
+
+
+## Actualización v6 — navegación y condición local/visitante
+
+- Los enlaces internos usan ahora atributos únicos `data-profile-type` y `data-profile-id`, con prioridad explícita para jugador y partido. Esto evita que un clic se interprete como navegación al club.
+- Filtro de jugadores por actuaciones con su equipo como local o visitante. Las cifras de PJ, minutos, goles, goles/partido, goles/90, tarjetas y percentil se recalculan para la condición elegida.
+- Filtro de clubes por partidos disputados como local, visitante o ambos; los resultados, GF, GC y promedios se recalculan según la condición.
+- Filtro de partidos por equipo y por si ese equipo jugó como local o visitante.
+- Se ha actualizado la versión de `app.js` en el HTML para evitar que el navegador conserve el JavaScript antiguo en caché.
